@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tauri App</title>
+    <script type="module" src="/main.js" defer></script>
+  </head>
+
+  <body>
+    <main class="container">
+      <h1>原神切服器</h1>
+
+      <form class="row" id="switch-form">
+        <select id="server-select">
+          <option value="mihoyo">官服</option>
+          <option value="bilibili">B服</option>
+        </select>
+        <br><br>
+        <button type="submit">切换</button>
+      </form>
+    </main>
+    <span class="log">游戏路径 <span id="path" class="info"></span></span><br>
+    <span class="log">当前服务器<span id="server" class="info"></span></span><br>
+    <span class="log">切服器输出<span id="log" class="info"></span></span>
+  </body>
+</html>
