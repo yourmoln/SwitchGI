@@ -19,7 +19,7 @@ pub fn get_genshin() -> PathBuf{
             }
         }
     }
-    PathBuf::from("")
+    PathBuf::from("无法自动获取游戏路径，点我手动输入")
 }
 #[tauri::command]
 pub fn read_config(path:&str) -> String{
@@ -27,20 +27,25 @@ pub fn read_config(path:&str) -> String{
     // let channel:String;
     let mut config_path: PathBuf = PathBuf::from(path);
     config_path.push("config.ini");
-    let conf = Ini::load_from_file(config_path).unwrap();
-    if let Some(section) = conf.section(Some("general")) {
-        match section.get("cps"){
-            Some(value) =>  cps = value.to_string(),
-            None => cps = String::from("None")
+    let conf;
+    let openconf = Ini::load_from_file(config_path);
+    match openconf {
+        Ok(file) => {
+            conf = file;
+            if let Some(section) = conf.section(Some("general")) {
+                match section.get("cps"){
+                    Some(value) =>  cps = value.to_string(),
+                    None => cps = String::from("None")
+                }
+                return cps;
+            }
+        },
+        Err(_err) => {
+            return "打开配置文件失败".to_string();
         }
-        // match section.get("channel"){
-        //     Some(value) =>  channel = value.to_string(),
-        //     None => channel = String::from("None")
-        // }
-        return cps;
     }
-    let text: String = "unknow".to_string();
-    text
+    return "None".to_string();
+
 }
 #[tauri::command]
 pub fn switch_config(path:&str,target:&str) -> String{
@@ -52,13 +57,22 @@ pub fn switch_config(path:&str,target:&str) -> String{
     };
     let mut config_path: PathBuf = PathBuf::from(path);
     config_path.push("config.ini");
-    let mut conf = Ini::load_from_file(&config_path).unwrap();
-    conf.with_section(Some("general"))
-        .set("cps",cps)
-        .set("channel",channel);
-    conf.write_to_file(config_path).unwrap();
-    let mut text: String = "成功切换至".to_string();
-    text+=cps;
-    text
+    let mut conf;
+    let openconf = Ini::load_from_file(&config_path);
+    match openconf {
+        Ok(file) => {
+            conf = file;
+            conf.with_section(Some("general"))
+                .set("cps",cps)
+                .set("channel",channel);
+            conf.write_to_file(config_path).unwrap();
+            let mut text: String = "成功切换至".to_string();
+            text+=cps;
+            return text;
+        },
+        Err(_err) => {
+            return "打开配置文件失败".to_string();
+        }
+    }
 
 }

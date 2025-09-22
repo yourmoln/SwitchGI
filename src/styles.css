@@ -96,6 +96,8 @@ button {
     color: #24c8db;
   }
 
+  textarea,
+  input,
   select,
   button {
     color: #ffffff;
